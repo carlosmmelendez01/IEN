@@ -1,3 +1,5 @@
+import { SCHOOLS } from "@/data/schools";
+
 const SCHOOL_CHARTER_BANNER_ENABLED = true;
 const SCHOOL_CHARTER_FORM_URL = "https://forms.gle/xYBFUvaex5veaQ2FA";
 
@@ -12,25 +14,65 @@ export const schoolCharterConfig = {
   formUrl: rawFormUrl || SCHOOL_CHARTER_FORM_URL || undefined,
 };
 
+const numberFormatter = new Intl.NumberFormat("en-US");
+const highSchools = SCHOOLS.filter(
+  (school) => school.leagueDivision !== "IMSEN",
+);
+const middleSchools = SCHOOLS.filter(
+  (school) => school.leagueDivision === "IMSEN",
+);
+const countTeams = (schools: typeof SCHOOLS) =>
+  schools.reduce((total, school) => total + school.teams, 0);
+const countMembers = (schools: typeof SCHOOLS) =>
+  schools.reduce((total, school) => total + school.members, 0);
+
+const memberSchoolCount = SCHOOLS.length;
+const studentMemberCount = countMembers(SCHOOLS);
+const displayedStudentCount = Math.round(studentMemberCount / 50) * 50;
+const teamCount = countTeams(SCHOOLS);
+
 export const schoolNetworkConfig = {
-  verifiedActiveSchoolCount: undefined as number | undefined,
-  fallbackStat: {
-    value: "Statewide",
-    label: "School Network",
+  memberSchoolCount,
+  studentMemberCount,
+  displayedStudentCount,
+  teamCount,
+  schoolsFieldingTeams: SCHOOLS.filter((school) => school.teams > 0).length,
+  schoolsWithRosteredStudents: SCHOOLS.filter((school) => school.members > 0)
+    .length,
+  highSchools: {
+    count: highSchools.length,
+    students: countMembers(highSchools),
+    teams: countTeams(highSchools),
   },
-  connectedSchoolsCopy:
-    "IEN has connected schools and scholastic esports programs across Indiana.",
+  middleSchools: {
+    count: middleSchools.length,
+    students: countMembers(middleSchools),
+    teams: countTeams(middleSchools),
+  },
+  connectedSchoolsCopy: `This season, IEN serves ${numberFormatter.format(memberSchoolCount)} member schools and about ${numberFormatter.format(displayedStudentCount)} students, fielding ${numberFormatter.format(teamCount)} teams.`,
+  rosterDefinitionCopy:
+    "Students served reflects each school's rostered esports members in LeagueOS.",
 };
 
 export function getSchoolNetworkStat() {
-  if (typeof schoolNetworkConfig.verifiedActiveSchoolCount === "number") {
-    return {
-      value: `${schoolNetworkConfig.verifiedActiveSchoolCount}+`,
-      label: "Verified Active Schools",
-    };
-  }
+  return {
+    value: numberFormatter.format(schoolNetworkConfig.memberSchoolCount),
+    label: "Member Schools",
+  };
+}
 
-  return schoolNetworkConfig.fallbackStat;
+export function getStudentNetworkStat() {
+  return {
+    value: numberFormatter.format(schoolNetworkConfig.displayedStudentCount),
+    label: "Students Served",
+  };
+}
+
+export function getTeamNetworkStat() {
+  return {
+    value: numberFormatter.format(schoolNetworkConfig.teamCount),
+    label: "Teams",
+  };
 }
 
 if (

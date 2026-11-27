@@ -3,9 +3,21 @@ import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Users, Target, Shield, Heart, Star, Scale, ArrowUpRight } from "lucide-react";
+import {
+  Users,
+  Target,
+  Shield,
+  Heart,
+  Star,
+  Scale,
+  ArrowUpRight,
+} from "lucide-react";
 import { ISEA_URL, ONBOARDING_URL } from "@/lib/socialLinks";
-import { getSchoolNetworkStat, schoolNetworkConfig } from "@/lib/schoolCharter";
+import {
+  getSchoolNetworkStat,
+  getStudentNetworkStat,
+  schoolNetworkConfig,
+} from "@/lib/schoolCharter";
 
 const boardMembers: {
   name: string;
@@ -198,7 +210,7 @@ export default function About() {
             <div className="grid grid-cols-2 gap-4 text-center">
               {[
                 getSchoolNetworkStat(),
-                { value: "7,000+", label: "Student Athletes" },
+                getStudentNetworkStat(),
                 { value: "3", label: "Active Leagues" },
                 { value: "100%", label: "Indiana Nonprofit" },
               ].map((stat, i) => (
@@ -239,7 +251,8 @@ export default function About() {
                 Proud ISEA Member
               </span>
               <span className="block leading-snug text-muted-foreground">
-                IEN is a proud member of the Interstate Scholastic Esports Alliance.
+                IEN is a proud member of the Interstate Scholastic Esports
+                Alliance.
               </span>
             </span>
             <ArrowUpRight className="h-4 w-4 shrink-0 text-primary" />
@@ -407,7 +420,6 @@ export default function About() {
           </div>
         </motion.div>
       </section>
-
     </Layout>
   );
 }

@@ -13,7 +13,11 @@ import {
 import { socialLinks, ONBOARDING_URL } from "@/lib/socialLinks";
 import { SchoolCharterButton } from "@/components/schools/SchoolCharterButton";
 import { trackAnalyticsEvent } from "@/lib/analytics";
-import { getSchoolNetworkStat, schoolCharterConfig } from "@/lib/schoolCharter";
+import {
+  getSchoolNetworkStat,
+  getStudentNetworkStat,
+  schoolCharterConfig,
+} from "@/lib/schoolCharter";
 import heroDesktop from "@assets/state-finals/01-greencastle-hero-2400.jpg";
 import heroMobile from "@assets/state-finals/01-greencastle-hero-1280.jpg";
 import gridCentralHs from "@assets/state-finals/02-central-hs-1200.jpg";
@@ -22,7 +26,7 @@ import gridCoach from "@assets/state-finals/04-drew-rhoda-1200.jpg";
 
 const stats = [
   getSchoolNetworkStat(),
-  { value: "7,000+", label: "Student Athletes" },
+  getStudentNetworkStat(),
   { value: "12", label: "Game Titles" },
 ];
 

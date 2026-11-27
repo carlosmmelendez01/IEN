@@ -25,7 +25,10 @@ import {
   type Partner,
   type PartnerCategory,
 } from "@/data/partners";
-import { getSchoolNetworkStat } from "@/lib/schoolCharter";
+import {
+  getSchoolNetworkStat,
+  getStudentNetworkStat,
+} from "@/lib/schoolCharter";
 
 const impactAreas: Array<{
   title: string;
@@ -72,10 +75,7 @@ const impactAreas: Array<{
 
 const partnerMetrics = [
   getSchoolNetworkStat(),
-  {
-    value: "7,000+",
-    label: "Student-Athletes",
-  },
+  getStudentNetworkStat(),
   {
     value: "3",
     label: "Programs: Middle School, High School, and Unified",
@@ -401,7 +401,10 @@ function PartnersHero() {
 
 function FeaturedPartners() {
   return (
-    <section id="featured-partners" className="py-16 container mx-auto px-4 scroll-mt-20">
+    <section
+      id="featured-partners"
+      className="py-16 container mx-auto px-4 scroll-mt-20"
+    >
       <SectionHeader
         eyebrow="Featured Partners"
         title="Current Featured Partners"

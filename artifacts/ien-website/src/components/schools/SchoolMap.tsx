@@ -6,13 +6,21 @@ import type { School } from "@/data/schools";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
-  iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-  iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+  iconRetinaUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
+  iconUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
+  shadowUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
 });
 
 const createCustomIcon = (division: string) => {
-  const color = division === "IHSEN" ? "#c9a227" : division === "IMSEN" ? "#7c3aed" : "#10b981";
+  const color =
+    division === "IHSEN"
+      ? "#c9a227"
+      : division === "IMSEN"
+        ? "#7c3aed"
+        : "#10b981";
   return L.divIcon({
     html: `<div style="
       background:${color};
@@ -60,18 +68,27 @@ const divisionLabelFor = (school: School) =>
     )
     .join(" · ");
 
-export default function SchoolMap({ schools, selectedDivision }: SchoolMapProps) {
+export default function SchoolMap({
+  schools,
+  selectedDivision,
+}: SchoolMapProps) {
   const selectedKey =
-    selectedDivision === "High School (IHSEN)" ? "IHSEN"
-    : selectedDivision === "Middle School (IMSEN)" ? "IMSEN"
-    : selectedDivision === "Unified (IUEN)" ? "IUEN"
-    : null;
+    selectedDivision === "High School (IHSEN)"
+      ? "IHSEN"
+      : selectedDivision === "Middle School (IMSEN)"
+        ? "IMSEN"
+        : selectedDivision === "Unified (IUEN)"
+          ? "IUEN"
+          : null;
 
-  const filtered = selectedKey === null
-    ? schools
-    : schools.filter(s => s.divisions.includes(selectedKey));
+  const filtered =
+    selectedKey === null
+      ? schools
+      : schools.filter((s) => s.divisions.includes(selectedKey));
   const markerDivisionFor = (s: School) =>
-    selectedKey && s.divisions.includes(selectedKey) ? selectedKey : s.divisions[0];
+    selectedKey && s.divisions.includes(selectedKey)
+      ? selectedKey
+      : s.divisions[0];
 
   return (
     <MapContainer
@@ -101,14 +118,19 @@ export default function SchoolMap({ schools, selectedDivision }: SchoolMapProps)
               <div style={{ fontFamily: "Oswald, sans-serif", minWidth: 160 }}>
                 <strong style={{ fontSize: 14 }}>{school.name}</strong>
                 <br />
-                <span style={{ color: "#888", fontSize: 12 }}>{school.city}</span>
+                <span style={{ color: "#888", fontSize: 12 }}>
+                  {school.city}
+                </span>
                 <br />
-                <span style={{ color: "#c9a227", fontSize: 12, fontWeight: "bold" }}>
+                <span
+                  style={{ color: "#c9a227", fontSize: 12, fontWeight: "bold" }}
+                >
                   {divisionLabelFor(school)}
                 </span>
                 <br />
                 <span style={{ color: "#888", fontSize: 11 }}>
-                  {school.teams} registered {school.teams === 1 ? "team" : "teams"}
+                  {school.teams} registered{" "}
+                  {school.teams === 1 ? "team" : "teams"}
                 </span>
               </div>
             </Popup>

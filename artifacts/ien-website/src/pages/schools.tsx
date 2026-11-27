@@ -22,6 +22,8 @@ import { SchoolCharterButton } from "@/components/schools/SchoolCharterButton";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import {
   getSchoolNetworkStat,
+  getStudentNetworkStat,
+  getTeamNetworkStat,
   schoolCharterConfig,
   schoolNetworkConfig,
 } from "@/lib/schoolCharter";
@@ -51,6 +53,8 @@ export default function Schools() {
   const [division, setDivision] = useState("All Divisions");
   const [showAll, setShowAll] = useState(false);
   const schoolReachStat = getSchoolNetworkStat();
+  const studentReachStat = getStudentNetworkStat();
+  const teamReachStat = getTeamNetworkStat();
 
   const [regionalState, setRegionalState] = useState<string>("ALL");
   const [regionalQuery, setRegionalQuery] = useState("");
@@ -128,7 +132,7 @@ export default function Schools() {
     <Layout>
       <SEO
         title="Member Schools"
-        description="IEN has connected schools and scholastic esports programs across Indiana through IHSEN, IMSEN, and IUEN."
+        description={`${schoolNetworkConfig.connectedSchoolsCopy} Explore member programs in IHSEN, IMSEN, and IUEN.`}
         path="/schools"
       />
 
@@ -306,25 +310,56 @@ export default function Schools() {
             </div>
 
             <div className="bg-card border border-primary/30 rounded-xl p-6 shadow-[0_0_20px_rgba(212,175,55,0.05)]">
-              <div className="grid grid-cols-2 gap-4 mb-6">
-                <div className="text-center">
-                  <div className="text-4xl font-heading font-bold text-white">
-                    {schoolReachStat.value}
-                  </div>
-                  <div className="text-xs text-primary tracking-widest uppercase mt-1">
-                    {schoolReachStat.label}
-                  </div>
+              <div className="grid grid-cols-3 gap-3 mb-5">
+                {[schoolReachStat, studentReachStat, teamReachStat].map(
+                  (stat) => (
+                    <div key={stat.label} className="text-center">
+                      <div className="text-3xl font-heading font-bold text-white">
+                        {stat.value}
+                      </div>
+                      <div className="text-[11px] text-primary tracking-wider uppercase mt-1">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ),
+                )}
+              </div>
+              <div className="space-y-2 text-sm mb-5">
+                <div className="flex items-center justify-between bg-background/60 px-3 py-2 rounded-lg">
+                  <span className="text-muted-foreground">
+                    High schools · 1A + 2A
+                  </span>
+                  <span className="font-heading font-bold text-primary">
+                    {schoolNetworkConfig.highSchools.count} schools · about{" "}
+                    {schoolNetworkConfig.highSchools.students.toLocaleString(
+                      "en-US",
+                    )}{" "}
+                    students
+                  </span>
                 </div>
-                <div className="text-center">
-                  <div className="text-4xl font-heading font-bold text-white">
-                    7,000+
-                  </div>
-                  <div className="text-xs text-primary tracking-widest uppercase mt-1">
-                    Student Athletes
-                  </div>
+                <div className="flex items-center justify-between bg-background/60 px-3 py-2 rounded-lg">
+                  <span className="text-muted-foreground">
+                    Middle schools · IMSEN
+                  </span>
+                  <span className="font-heading font-bold text-primary">
+                    {schoolNetworkConfig.middleSchools.count} schools · about{" "}
+                    {schoolNetworkConfig.middleSchools.students.toLocaleString(
+                      "en-US",
+                    )}{" "}
+                    students
+                  </span>
                 </div>
               </div>
+              <p className="text-xs text-muted-foreground leading-relaxed mb-5">
+                {schoolNetworkConfig.schoolsWithRosteredStudents} schools
+                currently roster students, and{" "}
+                {schoolNetworkConfig.schoolsFieldingTeams} are fielding teams.{" "}
+                {schoolNetworkConfig.rosterDefinitionCopy}
+              </p>
               <div className="space-y-2 text-sm">
+                <p className="text-xs font-heading font-bold tracking-[0.16em] uppercase text-primary">
+                  Member schools by region
+                </p>
                 {[
                   { label: "North Region", count: northCount },
                   { label: "Central Region", count: centralCount },

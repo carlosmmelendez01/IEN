@@ -11,11 +11,14 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import { getSchoolNetworkStat } from "@/lib/schoolCharter";
+import {
+  getSchoolNetworkStat,
+  getStudentNetworkStat,
+} from "@/lib/schoolCharter";
 
 const sponsorMetrics = [
   getSchoolNetworkStat(),
-  { value: "7,000+", label: "Student-Athletes" },
+  getStudentNetworkStat(),
   { value: "3", label: "Middle School, High School, and Unified Programs" },
   { value: "Statewide", label: "Indiana Competition and Championships" },
 ];
