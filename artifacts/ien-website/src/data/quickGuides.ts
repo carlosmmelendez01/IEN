@@ -198,7 +198,7 @@ export const quickGuides: Record<string, QuickGuide> = {
   ),
 
   "overwatch-2": verified(
-    "v2.0 · effective November 20, 2026",
+    "v2.1 · updated December 6, 2026",
     [
       { label: "Platform", value: "PC, Xbox, PlayStation, Switch" },
       { label: "Roster", value: "5 starters / 3 substitutes" },
@@ -212,7 +212,7 @@ export const quickGuides: Record<string, QuickGuide> = {
         eyebrow: "Lobby checklist",
         title: "Before the match",
         items: [
-          "Create a custom lobby and import IEN lobby code 5Z36M.",
+          "Create a custom lobby and import IEN lobby code XH5PT.",
           "Enable perks and confirm the current approved competitive map pool.",
           "Field 1 Tank, 2 Damage, and 2 Support players at the start of every map.",
         ],

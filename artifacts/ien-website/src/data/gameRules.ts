@@ -124,7 +124,7 @@ export const rulesetGames: RulesetGame[] = [
     matchWindow: "Thursdays, 5 PM ET / 4 PM CT",
     leagues: ["IHSEN"],
     ruleDocHref: "/documents/rulesets/overwatch-2-ruleset-2026-27.pdf",
-    ruleDocVersion: "2.0",
+    ruleDocVersion: "2.1",
     quickGuide: quickGuides["overwatch-2"],
   },
   {
