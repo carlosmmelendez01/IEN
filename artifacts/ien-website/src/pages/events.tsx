@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import drewRhodaPhoto from "@assets/state-finals/04-drew-rhoda-1200.jpg";
 
-const NOVEMBER_COACHES_MEET_URL = "https://meet.google.com/sgp-kcsr-yoq";
+const DECEMBER_COACHES_MEET_URL = "https://meet.google.com/sgp-kcsr-yoq";
 
 export default function Events() {
   return (
@@ -122,7 +122,7 @@ export default function Events() {
               Upcoming
             </div>
             <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-4">
-              November Coaches Meeting
+              December Coaches Meeting
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6 max-w-2xl">
               Monthly coaches meeting for IHSEN, IMSEN, and IUEN coaches.
@@ -134,7 +134,7 @@ export default function Events() {
                   Date
                 </p>
                 <p className="text-sm text-white font-semibold">
-                  Thursday, November 12, 2026
+                  Thursday, December 10, 2026
                 </p>
               </div>
               <div className="rounded-lg border border-[#ef4343]/35 bg-background/70 p-4">
@@ -159,7 +159,7 @@ export default function Events() {
               className="w-full sm:w-auto bg-[#ef4343] text-[#0d1623] hover:bg-[#f05a5a] font-heading tracking-widest h-12 px-8"
             >
               <a
-                href={NOVEMBER_COACHES_MEET_URL}
+                href={DECEMBER_COACHES_MEET_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
