@@ -138,6 +138,30 @@
     transform-origin: center 40%;
   }
 
+  @keyframes coaches-banner-gradient-drift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .coaches-banner-gradient {
+    background-image: linear-gradient(
+      115deg,
+      #ef4343 0%,
+      #ff6658 28%,
+      #f5bd4f 50%,
+      #ff7566 72%,
+      #ef4343 100%
+    );
+    background-size: 260% 260%;
+    animation: coaches-banner-gradient-drift 18s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coaches-banner-gradient {
+      animation: none;
+      background-position: 50% 50%;
+    }
+  }
+
   .leaflet-pane         { z-index: 1 !important; }
   .leaflet-tile-pane    {
     z-index: 2 !important;

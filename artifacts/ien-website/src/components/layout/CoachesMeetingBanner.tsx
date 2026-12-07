@@ -6,7 +6,7 @@ export function CoachesMeetingBanner() {
   return (
     <aside
       aria-label="December Coaches Meeting announcement"
-      className="border-b border-white/20 bg-[#ef4343] text-[#0d1623]"
+      className="coaches-banner-gradient border-b border-white/20 text-[#0d1623]"
     >
       <div className="container mx-auto flex flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
         <div className="flex items-center justify-center gap-2 text-center">
