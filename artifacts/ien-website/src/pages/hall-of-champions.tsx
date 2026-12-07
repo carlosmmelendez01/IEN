@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { motion, useReducedMotion } from "framer-motion";
@@ -169,6 +170,38 @@ export default function HallOfChampions() {
       />
 
       <HeroSection stats={heroStats} backdrop={heroBackdrop} />
+
+      <section className="border-b border-primary/20 bg-card/50">
+        <div className="container mx-auto px-4 py-6">
+          <div className="flex flex-col gap-5 rounded-xl border border-sky-300/30 bg-sky-300/[0.06] p-5 md:flex-row md:items-center md:justify-between md:p-6">
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-300/35 bg-sky-300/10 text-sky-300">
+                <Trophy className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-sky-300">
+                  Next Championships · Virtual Event
+                </p>
+                <h2 className="mt-1 font-heading text-xl font-bold text-white md:text-2xl">
+                  IMSEN &amp; IUEN State Finals · December 12
+                </h2>
+                <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+                  Verified winners and finalist teams will be added here after
+                  the final matches, with a complete results announcement in
+                  Community News.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/news/imsen-iuen-state-finals-december-12-2026"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-sky-300 px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#071521] transition-colors hover:bg-sky-200"
+            >
+              Read Announcement
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="sticky top-20 z-30 border-y border-primary/20 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 py-4">

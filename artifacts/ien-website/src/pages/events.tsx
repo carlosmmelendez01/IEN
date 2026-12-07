@@ -14,6 +14,7 @@ import {
   Video,
 } from "lucide-react";
 import drewRhodaPhoto from "@assets/state-finals/04-drew-rhoda-1200.jpg";
+import trophiesImage from "@assets/state-finals/03-marvel-rivals-1200.jpg";
 
 const DECEMBER_COACHES_MEET_URL = "https://meet.google.com/sgp-kcsr-yoq";
 
@@ -111,6 +112,67 @@ export default function Events() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          id="imsen-iuen-fall-finals"
+          className="relative mb-6 scroll-mt-40 overflow-hidden rounded-xl border-2 border-sky-400/55 bg-[#091827] shadow-[0_0_36px_rgba(56,189,248,0.1)]"
+        >
+          <img
+            src={trophiesImage}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-luminosity"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#091827] via-[#091827]/95 to-[#091827]/65" />
+          <div className="relative grid gap-8 p-6 md:p-8 lg:grid-cols-[1fr_22rem] lg:items-end lg:p-10">
+            <div>
+              <div className="mb-5 inline-flex items-center gap-2 rounded-sm bg-sky-300 px-3 py-1 font-heading text-xs font-bold uppercase tracking-[0.18em] text-[#071521]">
+                <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                State Finals
+              </div>
+              <p className="text-xs font-heading font-bold uppercase tracking-[0.22em] text-sky-300">
+                IMSEN Middle School · IUEN Unified
+              </p>
+              <h2 className="mt-3 max-w-4xl text-4xl font-heading font-bold leading-tight text-white md:text-5xl">
+                Virtual State Finals · December 12
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+                Middle School and Unified teams close the fall season online.
+                Verified winners and finalist teams will be added to the IEN
+                Hall of Champions and announced in Community News.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-300">
+                <span className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                  Saturday, December 12, 2026
+                </span>
+                <span className="flex items-center gap-2">
+                  <Video className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                  Virtual event
+                </span>
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-sky-300/25 bg-background/70 p-5">
+              <Button
+                asChild
+                className="h-12 w-full bg-sky-300 font-heading tracking-widest text-[#071521] hover:bg-sky-200"
+              >
+                <Link href="/news/imsen-iuen-state-finals-december-12-2026">
+                  READ ANNOUNCEMENT
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Link
+                href="/hall-of-champions"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md border border-sky-300/35 px-4 py-3 font-heading text-xs font-bold uppercase tracking-[0.16em] text-sky-200 transition-colors hover:bg-sky-300/10"
+              >
+                Hall of Champions
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </article>

@@ -698,8 +698,8 @@ const keyDates: ScheduleEvent[] = [
     divisions: ["IMSEN", "IUEN"],
     start: "2026-12-12",
     time: "Schedule TBA",
-    location: "IEN event venue",
-    description: "Middle School and Unified fall seasons conclude with finals competition.",
+    location: "Virtual",
+    description: "Middle School and Unified fall seasons conclude with virtual finals competition.",
     action: {
       label: "IMSEN calendar PDF",
       href: IMSEN_CALENDAR_HREF,

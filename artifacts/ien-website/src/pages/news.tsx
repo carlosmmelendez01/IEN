@@ -186,6 +186,14 @@ Completing the annual IEN School Census & Charter does not register teams for co
 
 High School registration currently remains October 19, 2026.`;
 
+const IMSEN_IUEN_FALL_FINALS_BODY = `IMSEN and IUEN State Finals take place virtually on Saturday, December 12, 2026.
+
+Middle School and Unified teams will compete online to close their fall seasons with championship competition and the opportunity to earn a place in Indiana esports history.
+
+After the final matches are complete and results are verified, event winners and finalist teams will be added to the IEN Hall of Champions. A complete results announcement will also be published in Community News.
+
+Follow the IEN Events and Schedule pages for the latest finals information.`;
+
 const LOS_PREMIER_BODY = `LOS Premier is returning for the 2026-27 school year with national ranked competition for high school esports programs.
 
 Titles currently include Overwatch, Rocket League, VALORANT, League of Legends, Marvel Rivals, and Super Smash Bros. Ultimate. Additional titles may also be offered.
@@ -418,6 +426,28 @@ More information — booth location, daily schedule, demo windows — will be pu
 
 const POSTS: NewsPost[] = [
   {
+    id: 14,
+    slug: "imsen-iuen-state-finals-december-12-2026",
+    date: "December 7, 2026",
+    author: "IEN Staff",
+    category: "Event Announcement",
+    headline: "IMSEN & IUEN State Finals Set for December 12",
+    excerpt:
+      "Middle School and Unified teams compete virtually on December 12, with verified winners and finalist teams headed to the IEN Hall of Champions.",
+    body: IMSEN_IUEN_FALL_FINALS_BODY,
+    content: <ImsenIuenFallFinalsContent />,
+    image: trophiesImage,
+    imageFocal: "50% 45%",
+    hubCtaLabel: "Finals Announcement",
+    cta: {
+      label: "View Event Details",
+      href: "/events#imsen-iuen-fall-finals",
+    },
+    ctaNote:
+      "Championship results will be published after the final matches are complete and verified.",
+    featured: true,
+  },
+  {
     id: 13,
     slug: "overwatch-hero-bans",
     date: "November 3, 2026",
@@ -451,7 +481,6 @@ const POSTS: NewsPost[] = [
     },
     ctaNote:
       "School chartering and LeagueOS competition registration are both required.",
-    featured: true,
   },
   {
     id: 11,
@@ -1142,6 +1171,75 @@ function OverwatchHeroBansContent() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function ImsenIuenFallFinalsContent() {
+  return (
+    <div className="space-y-8">
+      <section className="border-l-2 border-primary pl-4">
+        <p className="font-heading text-lg font-bold uppercase text-white">
+          Saturday, December 12 · Virtual Event
+        </p>
+        <p className="mt-2">
+          IMSEN Middle School and IUEN Unified teams will compete online to
+          close the 2026 fall season and crown their State Finals champions.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h3 className="font-heading text-xl font-bold uppercase text-white">
+          Two Leagues, One Championship Day
+        </h3>
+        <div className="not-prose grid gap-3 sm:grid-cols-2">
+          {[
+            ["IMSEN", "Middle School State Finals"],
+            ["IUEN", "Unified State Finals"],
+          ].map(([league, label]) => (
+            <div
+              key={league}
+              className="rounded-lg border border-primary/25 bg-card/60 p-4"
+            >
+              <p className="font-heading text-sm font-bold uppercase tracking-[0.18em] text-primary">
+                {league}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">{label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h3 className="font-heading text-xl font-bold uppercase text-white">
+          Results And Recognition
+        </h3>
+        <p>
+          After the final matches are complete and results are verified, event
+          winners and finalist teams will be added to the{" "}
+          <ArticleLink href="/hall-of-champions">
+            IEN Hall of Champions
+          </ArticleLink>
+          . A complete results announcement will also be published here in
+          Community News.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h3 className="font-heading text-xl font-bold uppercase text-white">
+          Event Information
+        </h3>
+        <p>
+          Follow the IEN Events and Schedule pages for the latest virtual finals
+          information.
+        </p>
+        <div className="not-prose flex flex-wrap gap-3">
+          <ArticleCta href="/events#imsen-iuen-fall-finals">
+            View Event Details
+          </ArticleCta>
+          <ArticleCta href="/schedule">View Schedule</ArticleCta>
         </div>
       </section>
     </div>
