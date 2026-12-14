@@ -5,6 +5,7 @@ export type Tier = "AAA" | "AA" | "A" | "A/AA" | "";
 
 export interface Champion {
   season: string;
+  term?: string;
   league: League;
   game: string;
   tier: Tier;
@@ -21,6 +22,11 @@ export interface Champion {
 }
 
 export const CHAMPIONS: Champion[] = [
+  { season: "2026-2027", term: "Fall 2026", league: "IUEN", game: "Smash Bros.", tier: "", school: "Griffith", runnerUp: "Wabash" },
+  { season: "2026-2027", term: "Fall 2026", league: "IMSEN", game: "Marvel Rivals", tier: "", school: "Northside Middle School", runnerUp: "Clark Pleasant" },
+  { season: "2026-2027", term: "Fall 2026", league: "IMSEN", game: "Minecraft Bedwars", tier: "", school: "Hobart", logoUrl: "/schools/submissions-2026/hobart-middle-school.webp", runnerUp: "Batchelor Middle School" },
+  { season: "2026-2027", term: "Fall 2026", league: "IMSEN", game: "Mario Kart", tier: "", school: "Fall Creek Valley", runnerUp: "Clay" },
+  { season: "2026-2027", term: "Fall 2026", league: "IMSEN", game: "Tetris", tier: "", school: "Jackson Creek", player: "jcmsEsports03", runnerUp: "Jackson Creek", runnerUpPlayer: "jcmsEsports02", third: "Jackson Creek", thirdPlayer: "jcmsEsports01", finalist: "Greensburg", finalistPlayer: "GJHSesports09" },
   { season: "2025-2026", league: "IHSEN" as League, game: "Chess", tier: "" as Tier, school: "Carmel", player: "pewpew", runnerUp: "LaVille", runnerUpPlayer: "TrueFollowerOfChrist", third: "Kankakee Valley", thirdPlayer: "TimothyAkv", finalist: "Blackford", finalistPlayer: "sigma3dart" },
   { season: "2025-2026", league: "IHSEN" as League, game: "Fortnite", tier: "A" as Tier, school: "Knightstown Community High School", runnerUp: "Burris Laboratory" },
   { season: "2025-2026", league: "IHSEN" as League, game: "Fortnite", tier: "AA" as Tier, school: "Guerin Catholic", runnerUp: "Scottsburg" },
@@ -46,7 +52,7 @@ export const CHAMPIONS: Champion[] = [
   { season: "2025-2026", league: "IHSEN" as League, game: "Valorant", tier: "AAA" as Tier, school: "Hamilton Southeastern", runnerUp: "Carmel" },
   { season: "2025-2026", league: "IHSEN" as League, game: "iRacing", tier: "" as Tier, school: "Carmel", player: "Robert Fisk", runnerUp: "Carmel", runnerUpPlayer: "Zach Leazenby", third: "Pike", thirdPlayer: "Andrew Scheel", finalist: "Lawrenceburg", finalistPlayer: "Pablo Nunez" },
   { season: "2025-2026", league: "IMSEN" as League, game: "Chess", tier: "" as Tier, school: "East Tipp", player: "WilliamCeja", runnerUp: "East Tipp", runnerUpPlayer: "AustinKligus13", third: "Lynhurst 7 & 8 Grade Center", thirdPlayer: "LHCLegionA3", finalist: "Winamac", finalistPlayer: "I_Calabrese" },
-  { season: "2025-2026", league: "IMSEN" as League, game: "Marvel Rivals", tier: "" as Tier, school: "North Side Middle School", runnerUp: "Batchelor Middle School" },
+  { season: "2025-2026", league: "IMSEN" as League, game: "Marvel Rivals", tier: "" as Tier, school: "Northside Middle School", runnerUp: "Batchelor Middle School" },
   { season: "2025-2026", league: "IMSEN" as League, game: "Rocket League", tier: "" as Tier, school: "Wabash", runnerUp: "Mt Vernon" },
   { season: "2025-2026", league: "IMSEN" as League, game: "Smash Bros.", tier: "" as Tier, school: "Fall Creek Valley", runnerUp: "Jackson Creek" },
   { season: "2025-2026", league: "IUEN" as League, game: "Rocket League", tier: "" as Tier, school: "Logansport", runnerUp: "Wabash" },
@@ -100,7 +106,7 @@ export const CHAMPIONS: Champion[] = [
   { season: "2023-2024", league: "IMSEN" as League, game: "Fortnite", tier: "" as Tier, school: "Oregon Davis", player: "nickfury555", runnerUp: "Blackford", runnerUpPlayer: "omxgaawesome", third: "Blackford", thirdPlayer: "Sharkmaniac9" },
   { season: "2023-2024", league: "IMSEN" as League, game: "Fortnite", tier: "" as Tier, school: "Blackford", player: "Sharkmaniac9", runnerUp: "Clark Pleasant", runnerUpPlayer: "Twitch ofszapop", third: "Oregon Davis", thirdPlayer: "nickfury555 & Danville - Litortuga" },
   { season: "2023-2024", league: "IMSEN" as League, game: "Minecraft", tier: "" as Tier, school: "Argos" },
-  { season: "2023-2024", league: "IMSEN" as League, game: "Rocket League", tier: "" as Tier, school: "North Side Middle School" },
+  { season: "2023-2024", league: "IMSEN" as League, game: "Rocket League", tier: "" as Tier, school: "Northside Middle School" },
   { season: "2023-2024", league: "IMSEN" as League, game: "Smash Bros.", tier: "" as Tier, school: "Batchelor" },
   { season: "2023-2024", league: "IUEN" as League, game: "Rocket League", tier: "" as Tier, school: "Lafayette Jefferson" },
   { season: "2023-2024", league: "IUEN" as League, game: "Smash Bros.", tier: "" as Tier, school: "Noblesville" },

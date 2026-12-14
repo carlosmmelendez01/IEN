@@ -19,6 +19,7 @@ const ROUTES = [
   "/events",
   "/events/pacers-esports-cup-qualifiers",
   "/news",
+  "/news/fall-2026-imsen-unified-state-champions",
   "/news/overwatch-hero-bans",
   "/news/middle-school-unified-registration-closes-september-18",
   "/news/los-premier-returns-national-ranked-play-2026-27",

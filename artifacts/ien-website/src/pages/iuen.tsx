@@ -783,7 +783,7 @@ export default function IUEN() {
   );
 }
 function ChampionCard({ champion }: { champion: Champion }) {
-  const seasonYear = champion.season.split("-").pop() ?? champion.season;
+  const seasonYear = champion.term ?? champion.season.split("-").pop() ?? champion.season;
   const logoUrl = champion.logoUrl ?? findSchoolLogo(champion.school);
   const initials =
     champion.school

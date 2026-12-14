@@ -28,6 +28,7 @@ import drewRhodaPhoto from "@assets/state-finals/04-drew-rhoda-1200.jpg";
 import brandIdentityImage from "@assets/IEN_Horizontal Logo Transparent.png";
 import registrationExtensionImage from "@assets/registration-extension-ms-unified.png";
 import liveCompetitionImage from "@assets/state-finals/02-central-hs-1200.jpg";
+import fallChampionsImage from "@assets/IEN-Fall-2026-State-Champions.png";
 import trophiesImage from "@assets/state-finals/03-marvel-rivals-1200.jpg";
 import { GAME_RULESET_LIBRARY_HREF, RULEBOOK_HREF } from "@/data/gameRules";
 import { REGISTRATION_EXTENSION } from "@/lib/registration";
@@ -185,6 +186,52 @@ Middle School (IMSEN) and Unified (IUEN) programs have until September 18 to com
 Completing the annual IEN School Census & Charter does not register teams for competition. Schools must complete the chartering process and register their teams and rosters through LeagueOS.
 
 High School registration currently remains October 19, 2026.`;
+
+const FALL_RECAP_INTRO = "Congratulations to Griffith, Northside, Hobart, Fall Creek Valley, and Jackson Creek! On December 12, these five schools earned state titles at the Indiana Esports Network’s Fall 2026 Middle School (IMSEN) and Unified (IUEN) State Finals.";
+
+const FALL_RESULTS = [
+  ["Unified · Super Smash Bros. Ultimate", "Griffith", "Wabash"],
+  ["IMSEN · Marvel Rivals", "Northside Middle School", "Clark Pleasant"],
+  ["IMSEN · Minecraft Bedwars", "Hobart Middle School", "Batchelor"],
+  ["IMSEN · Mario Kart 8 Deluxe", "Fall Creek Valley", "Clay"],
+  ["IMSEN · Tetris", "jcmsEsports03 (Jackson Creek)", "jcmsEsports02 (Jackson Creek)"],
+];
+
+const FALL_RECAP_CLOSING = [
+  "Jackson Creek swept the Tetris podium! Teammate jcmsEsports01 took third place, and GJHSesports09 of Greensburg finished fourth.",
+  "To every student who competed this fall, congratulations on a great season. Whether you played your first match for your school, helped a teammate through a tough loss, or brought home a state title, we’re proud of the way you represented your school.",
+  "Thank you to our Unified athletes and partners, coaches, families, and school staff. Every practice you made time for, every ride home you gave, and every match you cheered on helped make this season possible.",
+  "Enjoy winter break! We can’t wait to welcome returning teams and first-time competitors this spring. If you’ve been thinking about joining your school’s esports team, ask your coach how to get involved. We’d love to see you compete in 2027.",
+];
+
+function FallChampionsRecap() {
+  return (
+    <div className="space-y-6">
+      <p>{FALL_RECAP_INTRO}</p>
+      <a href={fallChampionsImage} className="block">
+        <img
+          src={fallChampionsImage}
+          alt="Open the full-size Fall 2026 IMSEN and Unified results graphic"
+          width={1920}
+          height={1080}
+          className="w-full rounded-xl"
+        />
+      </a>
+      <h2 className="font-heading text-2xl font-bold text-white">State champions and runners-up</h2>
+      <ul className="divide-y divide-primary/20">
+        {FALL_RESULTS.map(([game, champion, runnerUp]) => (
+          <li key={game} className="py-4">
+            <h3 className="font-heading font-bold text-primary">{game}</h3>
+            <p className="text-white">Champion · {champion}</p>
+            <p>Runner-up · {runnerUp}</p>
+          </li>
+        ))}
+      </ul>
+      {FALL_RECAP_CLOSING.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      <p className="font-heading font-bold text-primary">Education First. Esports Always.</p>
+    </div>
+  );
+}
 
 const IMSEN_IUEN_FALL_FINALS_BODY = `IMSEN and IUEN State Finals take place virtually on Saturday, December 12, 2026.
 
@@ -426,6 +473,21 @@ More information — booth location, daily schedule, demo windows — will be pu
 
 const POSTS: NewsPost[] = [
   {
+    id: 15,
+    slug: "fall-2026-imsen-unified-state-champions",
+    date: "December 14, 2026",
+    author: "IEN Staff",
+    category: "Event Recap",
+    headline: "Meet Our Fall 2026 IMSEN & Unified State Champions",
+    excerpt: "Five schools won state titles on December 12. Join us in celebrating our champions and everyone who competed this fall.",
+    body: [FALL_RECAP_INTRO, ...FALL_RESULTS.map(row => row.join(" · ")), ...FALL_RECAP_CLOSING].join("\n\n"),
+    content: <FallChampionsRecap />,
+    image: trophiesImage,
+    hubCtaLabel: "See the Results",
+    cta: { label: "View the Hall of Champions", href: "/hall-of-champions" },
+    featured: true,
+  },
+  {
     id: 14,
     slug: "imsen-iuen-state-finals-december-12-2026",
     date: "December 7, 2026",
@@ -440,12 +502,9 @@ const POSTS: NewsPost[] = [
     imageFocal: "50% 45%",
     hubCtaLabel: "Finals Announcement",
     cta: {
-      label: "View Event Details",
-      href: "/events#imsen-iuen-fall-finals",
+      label: "See the Fall 2026 Results",
+      href: "/news/fall-2026-imsen-unified-state-champions",
     },
-    ctaNote:
-      "Championship results will be published after the final matches are complete and verified.",
-    featured: true,
   },
   {
     id: 13,
@@ -866,7 +925,7 @@ function FeaturedCard({ post }: { post: NewsPost }) {
         href={postPath(post)}
         className="group relative block w-full text-left overflow-hidden rounded-2xl border border-primary/30 bg-card transition-all duration-300 hover:border-primary/70 hover:shadow-[0_25px_60px_-20px_rgba(212,175,55,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        <div className="relative h-[26rem] md:h-[32rem] overflow-hidden">
+        <div className="relative min-h-[26rem] md:min-h-[32rem] flex overflow-hidden">
           <img
             src={post.image}
             alt={post.headline}
@@ -876,7 +935,7 @@ function FeaturedCard({ post }: { post: NewsPost }) {
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent" />
 
-          <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12 max-w-3xl">
+          <div className="relative flex flex-col justify-end p-6 md:p-12 max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-5">
               <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-primary text-primary-foreground text-[0.65rem] font-heading font-bold tracking-[0.25em] uppercase">
                 <Sparkles className="w-3 h-3" /> Featured

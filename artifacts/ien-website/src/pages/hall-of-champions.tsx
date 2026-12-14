@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { motion, useReducedMotion } from "framer-motion";
@@ -27,7 +26,7 @@ import {
   Archive,
 } from "lucide-react";
 import { findSchoolLogo } from "@/lib/schoolLogos";
-import { CHAMPIONS, type Champion, type League, type Tier } from "@/data/champions";
+import { CHAMPIONS, type Champion, type League } from "@/data/champions";
 import heroBackdrop from "@assets/state-finals/03-marvel-rivals-1200.jpg";
 
 type GameStyle = {
@@ -59,14 +58,8 @@ const FALLBACK_STYLE: GameStyle = {
 
 const styleFor = (game: string): GameStyle => GAME_STYLES[game] ?? FALLBACK_STYLE;
 
-const FEATURED_PICKS: Array<{ game: string; tier: Tier }> = [
-  { game: "Valorant",      tier: "AAA" },
-  { game: "Rocket League", tier: "AAA" },
-  { game: "Marvel Rivals", tier: "AAA" },
-  { game: "Overwatch",     tier: "AAA" },
-];
-
-const LATEST_SEASON = "2025-2026";
+const FEATURED_TERM = "Fall 2026";
+const featuredCards = CHAMPIONS.filter(c => c.term === FEATURED_TERM);
 
 const ANY = "All";
 
@@ -100,24 +93,13 @@ export default function HallOfChampions() {
     return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0]));
   }, [filtered]);
 
-  const featuredCards = useMemo(() => {
-    return FEATURED_PICKS
-      .map(pick => {
-        const winner = CHAMPIONS.find(
-          c => c.season === LATEST_SEASON && c.game === pick.game && c.tier === pick.tier,
-        );
-        return winner ? { ...pick, winner } : null;
-      })
-      .filter(Boolean) as Array<{ game: string; tier: Tier; winner: Champion }>;
-  }, []);
-
   const heroStats = [
     { value: CHAMPIONS.length.toString(),                           label: "STATE TITLES",      icon: <Trophy   className="w-5 h-5" /> },
     { value: new Set(CHAMPIONS.map(c => c.school)).size.toString(), label: "CHAMPIONS CROWNED", icon: <Shield   className="w-5 h-5" /> },
     { value: `${new Set(CHAMPIONS.map(c => c.game)).size}+`,        label: "ESPORTS TITLES",    icon: <Gamepad2 className="w-5 h-5" /> },
   ];
   const recordBookByLeague = useMemo(() => {
-    const seasonOrder = ["2022-2023", "2023-2024", "2024-2025", "2025-2026"];
+    const seasonOrder = [...SEASONS].reverse();
 
     function compute(league: League) {
       const pool = CHAMPIONS.filter(c => c.league === league);
@@ -165,43 +147,11 @@ export default function HallOfChampions() {
     <Layout>
       <SEO
         title="Hall of Champions"
-        description="Indiana scholastic esports champions tracked since the 2022-23 season. 93+ state titles across 12+ game titles in IHSEN, IMSEN, and IUEN."
+        description={`Explore ${CHAMPIONS.length} Indiana scholastic esports state titles across IHSEN, IMSEN, and Unified (IUEN), including the Fall 2026 champions and runners-up.`}
         path="/hall-of-champions"
       />
 
       <HeroSection stats={heroStats} backdrop={heroBackdrop} />
-
-      <section className="border-b border-primary/20 bg-card/50">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col gap-5 rounded-xl border border-sky-300/30 bg-sky-300/[0.06] p-5 md:flex-row md:items-center md:justify-between md:p-6">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-300/35 bg-sky-300/10 text-sky-300">
-                <Trophy className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-sky-300">
-                  Next Championships · Virtual Event
-                </p>
-                <h2 className="mt-1 font-heading text-xl font-bold text-white md:text-2xl">
-                  IMSEN &amp; IUEN State Finals · December 12
-                </h2>
-                <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-                  Verified winners and finalist teams will be added here after
-                  the final matches, with a complete results announcement in
-                  Community News.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/news/imsen-iuen-state-finals-december-12-2026"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-sky-300 px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#071521] transition-colors hover:bg-sky-200"
-            >
-              Read Announcement
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
 
       <section className="sticky top-20 z-30 border-y border-primary/20 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 py-4">
@@ -244,8 +194,8 @@ export default function HallOfChampions() {
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-4">
           <SectionHeader
-            eyebrow="Marquee Titles · 2025–2026"
-            title="Featured Champions"
+            eyebrow={`${FEATURED_TERM} · IMSEN & Unified`}
+            title="State Champions"
             action={
               <button
                 type="button"
@@ -419,7 +369,7 @@ function SectionHeader({
 function FeaturedGrid({
   cards,
 }: {
-  cards: Array<{ game: string; tier: Tier; winner: Champion }>;
+  cards: Champion[];
 }) {
   if (cards.length === 0) {
     return (
@@ -429,7 +379,7 @@ function FeaturedGrid({
     );
   }
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 md:gap-6">
       {cards.map((c, i) => (
         <FeaturedCard key={i} card={c} index={i} />
       ))}
@@ -440,13 +390,12 @@ function FeaturedCard({
   card,
   index,
 }: {
-  card: { game: string; tier: Tier; winner: Champion };
+  card: Champion;
   index: number;
 }) {
   const style = styleFor(card.game);
   const Icon = style.icon;
-  const tierLabel = card.tier || "OPEN";
-  const seasonYear = card.winner.season.split("-").pop() ?? card.winner.season;
+  const division = card.league === "IUEN" ? "Unified" : card.league;
 
   const handleClick = () => {
     const el = document.getElementById("all-seasons");
@@ -461,7 +410,7 @@ function FeaturedCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.06, duration: 0.4 }}
-      aria-label={`View ${card.winner.school} — ${card.game} ${tierLabel} champion, ${card.winner.season}`}
+      aria-label={`View ${card.school} — ${card.game} ${division} champion, ${card.term}`}
       className="group text-left bg-gradient-to-br from-card via-card to-background/80 border border-primary/30 rounded-xl overflow-hidden hover:border-primary hover:-translate-y-1 hover:shadow-[0_25px_55px_-15px_rgba(212,175,55,0.45)] transition-all duration-300 h-full flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
 
@@ -472,16 +421,16 @@ function FeaturedCard({
         <Shield aria-hidden className="absolute top-3 left-3 w-3.5 h-3.5 text-primary/30" />
         <Shield aria-hidden className="absolute top-3 right-3 w-3.5 h-3.5 text-primary/30" />
 
-        <SchoolLogo school={card.winner.school} logoUrl={card.winner.logoUrl} />
+        <SchoolLogo school={card.school} logoUrl={card.logoUrl} />
 
         <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 bg-background/90 backdrop-blur border border-primary/50 text-[0.65rem] font-heading font-bold tracking-[0.2em] rounded text-primary shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-          <Trophy className="w-3 h-3" /> {seasonYear}
+          <Trophy className="w-3 h-3" /> {division}
         </span>
       </div>
 
       <div className="p-5 flex-1 flex flex-col">
         <h3 className="font-heading font-bold text-white text-lg leading-tight tracking-wide line-clamp-2">
-          {card.winner.school}
+          {card.school}
         </h3>
 
         <div className="mt-2 flex items-center gap-2 text-[0.7rem] font-heading font-bold tracking-[0.18em] uppercase">
@@ -489,14 +438,12 @@ function FeaturedCard({
             <Icon className="w-3.5 h-3.5" />
           </span>
           <span className={style.color}>{card.game}</span>
-          <span className="text-muted-foreground/60">|</span>
-          <span className="text-primary">State Champions</span>
         </div>
-
-        {tierLabel && (
-          <div className="mt-1.5 text-[0.65rem] tracking-[0.22em] uppercase text-muted-foreground font-heading font-bold">
-            Division {tierLabel}
-          </div>
+        {card.player && <p className="mt-1 text-sm text-primary">{card.player}</p>}
+        {card.runnerUp && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            Runner-up · {card.runnerUpPlayer ?? card.runnerUp}
+          </p>
         )}
 
         <div className="mt-4 flex items-center gap-3">
@@ -735,7 +682,7 @@ function ChampionLine({ champion }: { champion: Champion }) {
           <Icon className="w-4 h-4" />
         </span>
         <span className={`flex-1 min-w-0 text-xs tracking-[0.15em] uppercase font-heading font-bold ${style.color} truncate`}>
-          {champion.game} <span className="text-muted-foreground/60">·</span> {tierLabel}
+          {champion.game} <span className="text-muted-foreground/60">·</span> {champion.term ?? tierLabel}
         </span>
       </div>
 
@@ -758,7 +705,7 @@ function ChampionLine({ champion }: { champion: Champion }) {
               >
                 {p.rank}
               </span>
-              <span className={`flex-1 min-w-0 truncate ${isChamp ? "text-white font-semibold" : "text-muted-foreground"}`}>
+              <span className={`flex-1 min-w-0 break-words ${isChamp ? "text-white font-semibold" : "text-muted-foreground"}`}>
                 {p.school}
                 {p.player && <span className="text-muted-foreground/70 font-normal"> · {p.player}</span>}
               </span>
